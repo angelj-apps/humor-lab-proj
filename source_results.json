@@ -1,0 +1,595 @@
+{
+  "model": "Qwen/Qwen3-1.7B",
+  "probe": "TweetEval sentiment, layer 13",
+  "pooling": "final non-padding token",
+  "device": "cuda",
+  "rows": [
+    {
+      "id": "S01",
+      "source": "Reddit",
+      "reference": "Where are the couches?",
+      "text": "We all know butler is all tables and chairs, but where can I sit on a couch or comfortable soft chair??",
+      "unit": "excerpt",
+      "positive_score": 0.7048419006506227,
+      "features": {
+        "words": 21,
+        "unique_words": 20,
+        "type_token_ratio": 0.9523809523809523,
+        "questions_per_100_words": 9.523809523809524,
+        "exclamations_per_100_words": 0.0,
+        "pronouns_per_100_words": 9.523809523809524,
+        "question_marks": 2,
+        "exclamation_marks": 0
+      }
+    },
+    {
+      "id": "S02",
+      "source": "Reddit",
+      "reference": "Finals until the evening of the 23rd",
+      "text": "I am so burnt out and realized that my christmas eve flight will likely be delayed...and no one is on campus.",
+      "unit": "excerpt",
+      "positive_score": 0.0031109777184468277,
+      "features": {
+        "words": 22,
+        "unique_words": 21,
+        "type_token_ratio": 0.9545454545454546,
+        "questions_per_100_words": 0.0,
+        "exclamations_per_100_words": 0.0,
+        "pronouns_per_100_words": 9.090909090909092,
+        "question_marks": 0,
+        "exclamation_marks": 0
+      }
+    },
+    {
+      "id": "S03",
+      "source": "Reddit",
+      "reference": "Strange encounter on campus?",
+      "text": "The other day, I saw someone playing with a puppy on campus. I went up to her; we talked for a while, and I asked what year she was in.",
+      "unit": "excerpt",
+      "positive_score": 0.8561883778299256,
+      "features": {
+        "words": 30,
+        "unique_words": 27,
+        "type_token_ratio": 0.9,
+        "questions_per_100_words": 0.0,
+        "exclamations_per_100_words": 0.0,
+        "pronouns_per_100_words": 16.666666666666668,
+        "question_marks": 0,
+        "exclamation_marks": 0
+      }
+    },
+    {
+      "id": "S04",
+      "source": "Reddit",
+      "reference": "Production crew on campus",
+      "text": "Today, as I was walking to class along the main thoroughfare in front of Avery, I was abruptly accosted by two members of a production crew who shouted and angrily screamed at me to “walk around!”",
+      "unit": "excerpt",
+      "positive_score": 0.7090971293741444,
+      "features": {
+        "words": 36,
+        "unique_words": 32,
+        "type_token_ratio": 0.8888888888888888,
+        "questions_per_100_words": 0.0,
+        "exclamations_per_100_words": 2.7777777777777777,
+        "pronouns_per_100_words": 8.333333333333334,
+        "question_marks": 0,
+        "exclamation_marks": 1
+      }
+    },
+    {
+      "id": "S05",
+      "source": "Reddit",
+      "reference": "Dodge weight room private lessons",
+      "text": "They close the whole room off for like ten people to putz around while everyone else has to twiddle their thumbs outside with nowhere else to go.",
+      "unit": "excerpt",
+      "positive_score": 0.00886693406826264,
+      "features": {
+        "words": 27,
+        "unique_words": 24,
+        "type_token_ratio": 0.8888888888888888,
+        "questions_per_100_words": 0.0,
+        "exclamations_per_100_words": 0.0,
+        "pronouns_per_100_words": 7.407407407407407,
+        "question_marks": 0,
+        "exclamation_marks": 0
+      }
+    },
+    {
+      "id": "S06",
+      "source": "Reddit",
+      "reference": "Campus club dilemma",
+      "text": "I only have time to join one life changing organization. Which is a better choice? 🤔",
+      "unit": "excerpt",
+      "positive_score": 0.41288567782009705,
+      "features": {
+        "words": 15,
+        "unique_words": 15,
+        "type_token_ratio": 1.0,
+        "questions_per_100_words": 6.666666666666667,
+        "exclamations_per_100_words": 0.0,
+        "pronouns_per_100_words": 6.666666666666667,
+        "question_marks": 1,
+        "exclamation_marks": 0
+      }
+    },
+    {
+      "id": "S07",
+      "source": "Reddit",
+      "reference": "Academic advisor robot",
+      "text": "My academic advisor was so unhelpful that I built a robot to do their job. I'd love some people to audit it for me.",
+      "unit": "excerpt",
+      "positive_score": 0.10349225780754039,
+      "features": {
+        "words": 25,
+        "unique_words": 23,
+        "type_token_ratio": 0.92,
+        "questions_per_100_words": 0.0,
+        "exclamations_per_100_words": 0.0,
+        "pronouns_per_100_words": 20.0,
+        "question_marks": 0,
+        "exclamation_marks": 0
+      }
+    },
+    {
+      "id": "S08",
+      "source": "Reddit",
+      "reference": "Graduation dinner",
+      "text": "Neither the flyers nor the signup lists an actual time for the event. It says there’s a zoom link but none has been sent.",
+      "unit": "excerpt",
+      "positive_score": 0.04886672706488064,
+      "features": {
+        "words": 25,
+        "unique_words": 23,
+        "type_token_ratio": 0.92,
+        "questions_per_100_words": 0.0,
+        "exclamations_per_100_words": 0.0,
+        "pronouns_per_100_words": 0.0,
+        "question_marks": 0,
+        "exclamation_marks": 0
+      }
+    },
+    {
+      "id": "S09",
+      "source": "Reddit",
+      "reference": "Physics prerequisites",
+      "text": "On Vergil, it won't let me register for 1402 right now and says that 1401 is a prerequisite. I think 1601 should meet that too.",
+      "unit": "excerpt",
+      "positive_score": 0.06258821824528876,
+      "features": {
+        "words": 26,
+        "unique_words": 25,
+        "type_token_ratio": 0.9615384615384616,
+        "questions_per_100_words": 0.0,
+        "exclamations_per_100_words": 0.0,
+        "pronouns_per_100_words": 7.6923076923076925,
+        "question_marks": 0,
+        "exclamation_marks": 0
+      }
+    },
+    {
+      "id": "S10",
+      "source": "Reddit",
+      "reference": "Anyone not depressed as hell?",
+      "text": "Anyone happy at Columbia? Tips on how to be happy there?",
+      "unit": "excerpt",
+      "positive_score": 0.892242146511088,
+      "features": {
+        "words": 11,
+        "unique_words": 10,
+        "type_token_ratio": 0.9090909090909091,
+        "questions_per_100_words": 18.181818181818183,
+        "exclamations_per_100_words": 0.0,
+        "pronouns_per_100_words": 0.0,
+        "question_marks": 2,
+        "exclamation_marks": 0
+      }
+    },
+    {
+      "id": "S11",
+      "source": "Federalist",
+      "reference": "Columbia to Offer Free Peptide Injections",
+      "text": "Columbia University announced this week that, along with its yearly flu shot program, the University would also be offering free peptide injections in partnership with the U.S. Department of Health and Human Services.",
+      "unit": "excerpt",
+      "positive_score": 0.8311835019464742,
+      "features": {
+        "words": 34,
+        "unique_words": 31,
+        "type_token_ratio": 0.9117647058823529,
+        "questions_per_100_words": 0.0,
+        "exclamations_per_100_words": 0.0,
+        "pronouns_per_100_words": 0.0,
+        "question_marks": 0,
+        "exclamation_marks": 0
+      }
+    },
+    {
+      "id": "S12",
+      "source": "Federalist",
+      "reference": "Columbia Cites Designer Bag Security as Part of Continued Gate Closure",
+      "text": "When pressed about what is taking the administration so long, a trustee cited “the general safety of Columbia’s students and faculty.”",
+      "unit": "excerpt",
+      "positive_score": 0.02447445806312876,
+      "features": {
+        "words": 22,
+        "unique_words": 21,
+        "type_token_ratio": 0.9545454545454546,
+        "questions_per_100_words": 0.0,
+        "exclamations_per_100_words": 0.0,
+        "pronouns_per_100_words": 0.0,
+        "question_marks": 0,
+        "exclamation_marks": 0
+      }
+    },
+    {
+      "id": "S13",
+      "source": "Federalist",
+      "reference": "A Letter Home",
+      "text": "I did a bad thing. I stayed up past midnight last Saturday. I was in a total flow state in Butler, and I couldn’t stop working on my discussion post!",
+      "unit": "excerpt",
+      "positive_score": 0.06372936124760017,
+      "features": {
+        "words": 31,
+        "unique_words": 26,
+        "type_token_ratio": 0.8387096774193549,
+        "questions_per_100_words": 0.0,
+        "exclamations_per_100_words": 3.225806451612903,
+        "pronouns_per_100_words": 16.129032258064516,
+        "question_marks": 0,
+        "exclamation_marks": 1
+      }
+    },
+    {
+      "id": "S14",
+      "source": "Federalist",
+      "reference": "Columbia to Fund Public-Public Safety",
+      "text": "JUST IN—Following extensive deliberation and consideration, administrators at Columbia have unveiled a brand-new plan to be even more publicly safe: Public Safety for Public Safety (or, Public-Safety-Squared).",
+      "unit": "excerpt",
+      "positive_score": 0.06759496390831844,
+      "features": {
+        "words": 31,
+        "unique_words": 27,
+        "type_token_ratio": 0.8709677419354839,
+        "questions_per_100_words": 0.0,
+        "exclamations_per_100_words": 0.0,
+        "pronouns_per_100_words": 0.0,
+        "question_marks": 0,
+        "exclamation_marks": 0
+      }
+    },
+    {
+      "id": "S15",
+      "source": "Federalist",
+      "reference": "How to Survive Parents’ Weekend With Divorced Parents",
+      "text": "Both of your parents said they wanted to visit you for Family Days, and you failed to talk them out of it!",
+      "unit": "excerpt",
+      "positive_score": 0.7202800437312703,
+      "features": {
+        "words": 22,
+        "unique_words": 19,
+        "type_token_ratio": 0.8636363636363636,
+        "questions_per_100_words": 0.0,
+        "exclamations_per_100_words": 4.545454545454546,
+        "pronouns_per_100_words": 18.181818181818183,
+        "question_marks": 0,
+        "exclamation_marks": 1
+      }
+    },
+    {
+      "id": "S16",
+      "source": "Federalist",
+      "reference": "Limerick to the John Jay Shitter",
+      "text": "There once was a little old shitter,\n\nWho had a really loose sphincter,\n\nMiraLAX™ from the store,\n\nThey shat on the floor",
+      "unit": "excerpt",
+      "positive_score": 0.1669060533602376,
+      "features": {
+        "words": 22,
+        "unique_words": 20,
+        "type_token_ratio": 0.9090909090909091,
+        "questions_per_100_words": 0.0,
+        "exclamations_per_100_words": 0.0,
+        "pronouns_per_100_words": 4.545454545454546,
+        "question_marks": 0,
+        "exclamation_marks": 0
+      }
+    },
+    {
+      "id": "S17",
+      "source": "Federalist",
+      "reference": "I live in ignominy",
+      "text": "Who is that I see coming towards me?\n\nMy eyes squint; my head inclining—\n\nIs there a chance—no wait—could it be?",
+      "unit": "excerpt",
+      "positive_score": 0.7238308396393254,
+      "features": {
+        "words": 23,
+        "unique_words": 21,
+        "type_token_ratio": 0.9130434782608695,
+        "questions_per_100_words": 8.695652173913043,
+        "exclamations_per_100_words": 0.0,
+        "pronouns_per_100_words": 17.391304347826086,
+        "question_marks": 2,
+        "exclamation_marks": 0
+      }
+    },
+    {
+      "id": "S18",
+      "source": "Federalist",
+      "reference": "Broadway Arsonist Struggles to Find Housing",
+      "text": "“I never thought I’d get this far,” admitted the fabled “Broadway arsonist” this morning after finally succeeding in burning down Broadway Hall.",
+      "unit": "excerpt",
+      "positive_score": 0.06293005849089071,
+      "features": {
+        "words": 23,
+        "unique_words": 20,
+        "type_token_ratio": 0.8695652173913043,
+        "questions_per_100_words": 0.0,
+        "exclamations_per_100_words": 0.0,
+        "pronouns_per_100_words": 8.695652173913043,
+        "question_marks": 0,
+        "exclamation_marks": 0
+      }
+    },
+    {
+      "id": "S19",
+      "source": "Federalist",
+      "reference": "Butler Library’s Long Overdue Façade Update",
+      "text": "It is clear that President Mnookin is on the same wavelength, as she announced that refurbishment will begin next week to remove Aristotle (who?) from the façade and replace him with one of the most consequential intellectuals of the modern era: Cardi B.",
+      "unit": "excerpt",
+      "positive_score": 0.1777788898980755,
+      "features": {
+        "words": 43,
+        "unique_words": 37,
+        "type_token_ratio": 0.8604651162790697,
+        "questions_per_100_words": 2.3255813953488373,
+        "exclamations_per_100_words": 0.0,
+        "pronouns_per_100_words": 2.3255813953488373,
+        "question_marks": 1,
+        "exclamation_marks": 0
+      }
+    },
+    {
+      "id": "S20",
+      "source": "Federalist",
+      "reference": "Open Writing Call: Unused Fed Headlines Up for Grabs",
+      "text": "$20 Million Vanishes From Columbia Endowment – In Other News, 40-Foot-Tall Mechanical Statue Of Chef Mike Riding A Fire-Breathing Elephant Erected On College Walk",
+      "unit": "excerpt",
+      "positive_score": 0.803285421018228,
+      "features": {
+        "words": 26,
+        "unique_words": 26,
+        "type_token_ratio": 1.0,
+        "questions_per_100_words": 0.0,
+        "exclamations_per_100_words": 0.0,
+        "pronouns_per_100_words": 0.0,
+        "question_marks": 0,
+        "exclamation_marks": 0
+      }
+    },
+    {
+      "id": "S21",
+      "source": "Humor Lab",
+      "reference": "Teaching snapshot caption HL-01",
+      "text": "called on to explain so im standing up pretending i know",
+      "unit": "caption",
+      "positive_score": 0.0767734259107208,
+      "features": {
+        "words": 11,
+        "unique_words": 11,
+        "type_token_ratio": 1.0,
+        "questions_per_100_words": 0.0,
+        "exclamations_per_100_words": 0.0,
+        "pronouns_per_100_words": 9.090909090909092,
+        "question_marks": 0,
+        "exclamation_marks": 0
+      }
+    },
+    {
+      "id": "S22",
+      "source": "Humor Lab",
+      "reference": "Teaching snapshot caption HL-02",
+      "text": "played the shorts energy yesterday now acting betrayed by snow",
+      "unit": "caption",
+      "positive_score": 0.2602353968310871,
+      "features": {
+        "words": 10,
+        "unique_words": 10,
+        "type_token_ratio": 1.0,
+        "questions_per_100_words": 0.0,
+        "exclamations_per_100_words": 0.0,
+        "pronouns_per_100_words": 0.0,
+        "question_marks": 0,
+        "exclamation_marks": 0
+      }
+    },
+    {
+      "id": "S23",
+      "source": "Humor Lab",
+      "reference": "Teaching snapshot caption HL-03",
+      "text": "This is what happens when you forget your ID once",
+      "unit": "caption",
+      "positive_score": 0.013253951177193456,
+      "features": {
+        "words": 10,
+        "unique_words": 10,
+        "type_token_ratio": 1.0,
+        "questions_per_100_words": 0.0,
+        "exclamations_per_100_words": 0.0,
+        "pronouns_per_100_words": 20.0,
+        "question_marks": 0,
+        "exclamation_marks": 0
+      }
+    },
+    {
+      "id": "S24",
+      "source": "Humor Lab",
+      "reference": "Teaching snapshot caption HL-04",
+      "text": "thinking it's a charge on my student account until the minus says refund",
+      "unit": "caption",
+      "positive_score": 0.1484746501487525,
+      "features": {
+        "words": 14,
+        "unique_words": 14,
+        "type_token_ratio": 1.0,
+        "questions_per_100_words": 0.0,
+        "exclamations_per_100_words": 0.0,
+        "pronouns_per_100_words": 7.142857142857143,
+        "question_marks": 0,
+        "exclamation_marks": 0
+      }
+    },
+    {
+      "id": "S25",
+      "source": "Humor Lab",
+      "reference": "Teaching snapshot caption HL-05",
+      "text": "why am i trying to look hot for a doorbell",
+      "unit": "caption",
+      "positive_score": 0.3135281129601187,
+      "features": {
+        "words": 10,
+        "unique_words": 10,
+        "type_token_ratio": 1.0,
+        "questions_per_100_words": 0.0,
+        "exclamations_per_100_words": 0.0,
+        "pronouns_per_100_words": 10.0,
+        "question_marks": 0,
+        "exclamation_marks": 0
+      }
+    },
+    {
+      "id": "S26",
+      "source": "Humor Lab",
+      "reference": "Teaching snapshot caption HL-06",
+      "text": "cramming at 3am for the exam you forgot was today",
+      "unit": "caption",
+      "positive_score": 0.1341955007239283,
+      "features": {
+        "words": 10,
+        "unique_words": 10,
+        "type_token_ratio": 1.0,
+        "questions_per_100_words": 0.0,
+        "exclamations_per_100_words": 0.0,
+        "pronouns_per_100_words": 10.0,
+        "question_marks": 0,
+        "exclamation_marks": 0
+      }
+    },
+    {
+      "id": "S27",
+      "source": "Humor Lab",
+      "reference": "Teaching snapshot caption HL-07",
+      "text": "when campus wifi freezes right as they call on you during the video call",
+      "unit": "caption",
+      "positive_score": 0.08845018707126363,
+      "features": {
+        "words": 14,
+        "unique_words": 13,
+        "type_token_ratio": 0.9285714285714286,
+        "questions_per_100_words": 0.0,
+        "exclamations_per_100_words": 0.0,
+        "pronouns_per_100_words": 14.285714285714286,
+        "question_marks": 0,
+        "exclamation_marks": 0
+      }
+    },
+    {
+      "id": "S28",
+      "source": "Humor Lab",
+      "reference": "Teaching snapshot caption HL-08",
+      "text": "i love learning but i love an a more",
+      "unit": "caption",
+      "positive_score": 0.3885662169609472,
+      "features": {
+        "words": 9,
+        "unique_words": 7,
+        "type_token_ratio": 0.7777777777777778,
+        "questions_per_100_words": 0.0,
+        "exclamations_per_100_words": 0.0,
+        "pronouns_per_100_words": 22.22222222222222,
+        "question_marks": 0,
+        "exclamation_marks": 0
+      }
+    },
+    {
+      "id": "S29",
+      "source": "Humor Lab",
+      "reference": "Teaching snapshot caption HL-09",
+      "text": "took a five-minute study break and immediately passed out on the couch",
+      "unit": "caption",
+      "positive_score": 0.012593986705664919,
+      "features": {
+        "words": 13,
+        "unique_words": 13,
+        "type_token_ratio": 1.0,
+        "questions_per_100_words": 0.0,
+        "exclamations_per_100_words": 0.0,
+        "pronouns_per_100_words": 0.0,
+        "question_marks": 0,
+        "exclamation_marks": 0
+      }
+    },
+    {
+      "id": "S30",
+      "source": "Humor Lab",
+      "reference": "Teaching snapshot caption HL-10",
+      "text": "when the final says optional and means it only raises your grade",
+      "unit": "caption",
+      "positive_score": 0.513206542255202,
+      "features": {
+        "words": 12,
+        "unique_words": 12,
+        "type_token_ratio": 1.0,
+        "questions_per_100_words": 0.0,
+        "exclamations_per_100_words": 0.0,
+        "pronouns_per_100_words": 8.333333333333334,
+        "question_marks": 0,
+        "exclamation_marks": 0
+      }
+    }
+  ],
+  "summary": [
+    {
+      "source": "Reddit",
+      "count": 10,
+      "mean_positive_score": 0.3802180347090297,
+      "means": {
+        "words": 23.8,
+        "unique_words": 22,
+        "type_token_ratio": 0.9295333555333556,
+        "questions_per_100_words": 3.4372294372294374,
+        "exclamations_per_100_words": 0.2777777777777778,
+        "pronouns_per_100_words": 8.53811003811004,
+        "question_marks": 0.5,
+        "exclamation_marks": 0.1
+      }
+    },
+    {
+      "source": "Federalist",
+      "count": 10,
+      "mean_positive_score": 0.3641993591303549,
+      "means": {
+        "words": 27.7,
+        "unique_words": 24.8,
+        "type_token_ratio": 0.8991788664441163,
+        "questions_per_100_words": 1.1021233569261881,
+        "exclamations_per_100_words": 0.7771260997067448,
+        "pronouns_per_100_words": 6.726884290242521,
+        "question_marks": 0.3,
+        "exclamation_marks": 0.2
+      }
+    },
+    {
+      "source": "Humor Lab",
+      "count": 10,
+      "mean_positive_score": 0.19492779707448785,
+      "means": {
+        "words": 11.3,
+        "unique_words": 11,
+        "type_token_ratio": 0.9706349206349206,
+        "questions_per_100_words": 0.0,
+        "exclamations_per_100_words": 0.0,
+        "pronouns_per_100_words": 10.107503607503608,
+        "question_marks": 0,
+        "exclamation_marks": 0
+      }
+    }
+  ]
+}

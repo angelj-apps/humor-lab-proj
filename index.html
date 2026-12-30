@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Campus Humor Lab</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top"><div class="brand"><span class="logo">H<span>✳</span></span> Campus Humor Lab</div><span class="course">Design with Gen AI</span></header>
+  <main>
+    <section class="intro">
+      <div><p class="eyebrow">Columbia campus humor experiment</p><h1>Humor workbench</h1><p class="lead">One campus situation. Two comedic approaches. Explore and rate the difference.</p></div>
+      <div class="seal" aria-hidden="true"><span>“ ”</span><small>FIELD NOTES</small></div>
+    </section>
+    <div class="workspace">
+      <aside><h2>Scenario collection</h2><p class="muted">Select a situation to explore.</p><div id="list"></div><button id="add" class="secondary">+ Add scenario</button></aside>
+      <section class="bench">
+        <div class="scenario"><p class="eyebrow" id="category"></p><h2 id="title"></h2><p id="summary"></p></div>
+        <div class="comparison">
+          <section class="panel"><p class="eyebrow">Style A</p><h3>Dry observation</h3><p class="muted">Understated, everyday humor</p><blockquote id="captionA"></blockquote><fieldset id="ratingA"><legend>Humor rating</legend></fieldset></section>
+          <section class="panel sage"><p class="eyebrow">Style B</p><h3>Institutional satire</h3><p class="muted">A fictional campus announcement</p><blockquote id="captionB"></blockquote><fieldset id="ratingB"><legend>Humor rating</legend></fieldset></section>
+        </div>
+        <div class="actions"><button id="promptBtn" class="secondary" aria-expanded="false">View prompts</button><button id="export">Export ratings</button></div>
+        <div id="prompts" hidden><h3>Prompt templates</h3><p id="promptA"></p><p id="promptB"></p></div>
+        <p id="status" role="status" class="muted"></p>
+      </section>
+    </div>
+    <section class="note"><h2>About this experiment</h2><p>These original scenarios draw on campus discussion themes. The starter captions are illustrative examples, not recorded AI outputs. Use the prompts with a model, then add your own scenario and outputs to record a comparison. Ratings are saved in this browser.</p></section>
+  </main>
+  <dialog id="dialog"><form id="form"><h2>Add a scenario</h2>
+    <label>Title<input id="newTitle" required maxlength="70"></label>
+    <label>Scenario<textarea id="newSummary" required maxlength="400"></textarea></label>
+    <label>Dry caption<textarea id="newA" required maxlength="500"></textarea></label>
+    <label>Satire caption<textarea id="newB" required maxlength="500"></textarea></label>
+    <div class="actions"><button type="submit">Save scenario</button><button type="button" id="cancel" class="secondary">Cancel</button></div>
+  </form></dialog>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,178 @@
+{
+  "n_scenarios": 10,
+  "word_counts": {
+    "serious": {
+      "mean": 9.3,
+      "min": 8,
+      "max": 11
+    },
+    "dry": {
+      "mean": 10.5,
+      "min": 7,
+      "max": 14
+    },
+    "satirical": {
+      "mean": 12.5,
+      "min": 10,
+      "max": 15
+    }
+  },
+  "comparisons": [
+    {
+      "layer": 0,
+      "mean_difference": 0.0495197594165802,
+      "median_difference": 0.029860645532608032,
+      "min_difference": -0.13449406623840332,
+      "max_difference": 0.25652533769607544,
+      "positive": 7,
+      "negative": 3,
+      "ties": 0,
+      "scenarios": [
+        {
+          "name": "Campus seating",
+          "difference": 0.009979426860809326
+        },
+        {
+          "name": "Registration",
+          "difference": -0.0851973295211792
+        },
+        {
+          "name": "Finals travel",
+          "difference": 0.25652533769607544
+        },
+        {
+          "name": "Film crew",
+          "difference": 0.1748374104499817
+        },
+        {
+          "name": "Shared gym",
+          "difference": -0.13449406623840332
+        },
+        {
+          "name": "Club choice",
+          "difference": 0.16847831010818481
+        },
+        {
+          "name": "Academic advising",
+          "difference": 0.04974186420440674
+        },
+        {
+          "name": "Graduation dinner",
+          "difference": -0.13408726453781128
+        },
+        {
+          "name": "Campus wifi",
+          "difference": 0.18446367979049683
+        },
+        {
+          "name": "Dining hall",
+          "difference": 0.004950225353240967
+        }
+      ]
+    },
+    {
+      "layer": 14,
+      "mean_difference": 0.0004929184913635253,
+      "median_difference": 0.0005445778369903564,
+      "min_difference": -0.000523984432220459,
+      "max_difference": 0.0008727908134460449,
+      "positive": 9,
+      "negative": 1,
+      "ties": 0,
+      "scenarios": [
+        {
+          "name": "Campus seating",
+          "difference": 0.0007036924362182617
+        },
+        {
+          "name": "Registration",
+          "difference": 0.00048661231994628906
+        },
+        {
+          "name": "Finals travel",
+          "difference": 0.0006662607192993164
+        },
+        {
+          "name": "Film crew",
+          "difference": 0.00047767162322998047
+        },
+        {
+          "name": "Shared gym",
+          "difference": 0.0006025433540344238
+        },
+        {
+          "name": "Club choice",
+          "difference": -0.000523984432220459
+        },
+        {
+          "name": "Academic advising",
+          "difference": 0.0008184909820556641
+        },
+        {
+          "name": "Graduation dinner",
+          "difference": 0.0008727908134460449
+        },
+        {
+          "name": "Campus wifi",
+          "difference": 0.0003437995910644531
+        },
+        {
+          "name": "Dining hall",
+          "difference": 0.0004813075065612793
+        }
+      ]
+    },
+    {
+      "layer": 28,
+      "mean_difference": 0.007314455509185791,
+      "median_difference": 0.012742757797241211,
+      "min_difference": -0.01795339584350586,
+      "max_difference": 0.025836169719696045,
+      "positive": 7,
+      "negative": 3,
+      "ties": 0,
+      "scenarios": [
+        {
+          "name": "Campus seating",
+          "difference": 0.015601038932800293
+        },
+        {
+          "name": "Registration",
+          "difference": 0.009884476661682129
+        },
+        {
+          "name": "Finals travel",
+          "difference": 0.025836169719696045
+        },
+        {
+          "name": "Film crew",
+          "difference": 0.0244978666305542
+        },
+        {
+          "name": "Shared gym",
+          "difference": 0.022276759147644043
+        },
+        {
+          "name": "Club choice",
+          "difference": -0.009950459003448486
+        },
+        {
+          "name": "Academic advising",
+          "difference": 0.0013633370399475098
+        },
+        {
+          "name": "Graduation dinner",
+          "difference": -0.017289936542510986
+        },
+        {
+          "name": "Campus wifi",
+          "difference": -0.01795339584350586
+        },
+        {
+          "name": "Dining hall",
+          "difference": 0.018878698348999023
+        }
+      ]
+    }
+  ]
+}

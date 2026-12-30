@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="intro"><p class="kicker">Matched representation study</p>
+<h1>Campus Humor Explorer</h1>
+<p>Compare serious, dry and satirical expressions of the same campus situation using frozen Qwen representations.</p></section>
+<section class="box spaced">
+<h2>Why this study?</h2>
+<p>Humor often changes how a situation is expressed while leaving the underlying situation recognizable. We want to examine how a language model represents those changes in expression.</p>
+<h4>Why campus scenarios?</h4>
+<p>Columbia provides a shared cultural setting with several distinct spaces for writing. The project draws on three of them to explore how humor can appear alongside practical communication.</p>
+<ul>
+<li><strong>r/Columbia</strong> is an unofficial community forum. In the posts selected here, students often ask for advice, explain a frustration or share an experience. Some use dry or lighthearted phrasing while pursuing a genuine answer.</li>
+<li><strong>The Columbia Federalist</strong> publishes intentional satire. Its fictional announcements, exaggerated premises and comic verse offer examples of more deliberate humorous writing.</li>
+<li><strong>Humor Lab captions</strong> provide short caption examples from the teaching data. Their compact phrasing offers a different comparison point, although some rely on an accompanying image.</li>
+</ul>
+<h4>Why collect a recent, local sample?</h4>
+<p>The collection focused on Columbia-related material from roughly the preceding six months, according to the researcher's selection. A shared setting and recent time window make campus references more comparable. The window is a selection goal; individual publication dates were not independently verified for every record.</p>
+<p>The sample offers range within one community. It is a small, hand-selected collection and does not establish how funny r/Columbia is relative to other subreddits.</p>
+<h4>Why write matched versions?</h4>
+<p>The source material inspired original serious, dry and satirical versions of ten situations. The Qwen measurements below use these versions. Comparing unrelated posts, articles and captions would make it harder to separate style from topic, length and source. Matching the situation reduces some of that variation, though it cannot eliminate differences in wording or voice.</p>
+<h4>Why compare model representations?</h4>
+<p>Qwen turns text into numerical representations at successive layers. Cosine similarity describes how close two of those vectors are. Comparing layers lets us inspect whether the relative closeness of the versions changes through the model. TF-IDF provides a separate view of shared wording.</p>
+<h4>What can we learn?</h4>
+<p>The study describes patterns in these ten matched scenarios and highlights cases worth investigating further. It cannot establish that Qwen understands humor. The passages also differ in wording and length, which can affect the measurements.</p>
+</section>
+{% if study %}
+{% if findings %}
+<section class="box spaced">
+<h2>What the measurements show</h2>
+<p>For each scenario, we subtract serious–satire similarity from serious–dry similarity. A positive difference means the dry version is closer to the serious version.</p>
+<div class="scroll"><table><thead><tr><th>Layer</th><th>Mean difference</th><th>Dry closer</th><th>Satire closer</th></tr></thead>
+<tbody>{% for c in findings.comparisons %}<tr><th>{{ c.layer }}</th><td>{{ "%+.4f"|format(c.mean_difference) }}</td><td>{{ c.positive }}/{{ findings.n_scenarios }}</td><td>{{ c.negative }}/{{ findings.n_scenarios }}</td></tr>{% endfor %}</tbody></table></div>
+<h4>What could explain the pattern?</h4>
+<p>The passages differ in length. Mean word counts are {{ findings.word_counts.serious.mean }} for serious, {{ findings.word_counts.dry.mean }} for dry and {{ findings.word_counts.satirical.mean }} for satire. Satirical versions also tend to adopt an institutional voice. These differences may influence similarity independently of humor.</p>
+<p class="small">These are paired descriptive comparisons across ten authored scenarios. Very high middle-layer similarities make small differences hard to interpret. No general humor-detection claim follows.</p>
+</section>
+{% endif %}
+<section class="box spaced">
+<h2>Across ten scenarios</h2>
+<p class="small">Mean cosine similarity by style pair. Higher values indicate closer vectors in this representation.</p>
+<div class="scroll"><table><thead><tr><th>Representation</th><th>Serious / dry</th><th>Serious / satire</th><th>Dry / satire</th></tr></thead>
+<tbody>{% for row in study.summary %}<tr><th>{{ row.name }}</th>{% for value in row['values'] %}<td>{{ "%.4f"|format(value) }}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div>
+<p class="small">{{ study.model }}, {{ study.device }}, Mean token pooling</p>
+</section>
+<section class="box spaced">
+<h2>Inspect a matched scenario</h2>
+<form method="get" action="/" class="scenario-select"><label for="scenario">Campus situation</label>
+<select id="scenario" name="scenario">{% for name in study.names %}<option value="{{ loop.index0 }}" {% if loop.index0 == study.index %}selected{% endif %}>{{ name }}</option>{% endfor %}</select>
+<button>Show scenario</button></form>
+<div class="passages">{% for item in study.texts %}<article class="passage"><p class="kicker">{{ item.style }}</p><p>{{ item.text }}</p></article>{% endfor %}</div>
+<h4>Similarity for this scenario</h4>
+<div class="scroll"><table><thead><tr><th>Representation</th><th>Serious / dry</th><th>Serious / satire</th><th>Dry / satire</th></tr></thead>
+<tbody>{% for row in study.detail %}<tr><th>{{ row.name }}</th>{% for value in row['values'] %}<td>{{ "%.4f"|format(value) }}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div>
+</section>
+<aside class="notice"><strong>Interpretation</strong> Similarity is not a humor score. Qwen layers can have different similarity distributions. These original matched passages are exploratory and differ in wording and length.</aside>
+{% else %}<section class="box"><p>Run the matched study script to create the measurements.</p></section>{% endif %}
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="intro"><p class="kicker">Held-out evaluation</p><h1>Model results</h1>
+<p>Measured on {{ results.test_count }} held-out passages after training on {{ results.train_count }} examples. Split seed {{ results.seed }}.</p></section>
+<div class="metrics">
+<section class="box"><p class="kicker">Classifier accuracy</p><h2>{{ "%.1f"|format(results.accuracy * 100) }}%</h2></section>
+<section class="box"><p class="kicker">Majority baseline</p><h2>{{ "%.1f"|format(results.baseline_accuracy * 100) }}%</h2><p class="small">Predicts {{ results.baseline_label }}</p></section>
+</div>
+<section class="box"><h2>Per-category metrics</h2>
+<div class="scroll"><table><thead><tr><th>Category</th><th>Precision</th><th>Recall</th><th>F1</th><th>Count</th></tr></thead>
+<tbody>{% for label in results.labels %}{% set r = results.report[label] %}<tr><th>{{ label|title }}</th><td>{{ "%.2f"|format(r.precision) }}</td><td>{{ "%.2f"|format(r.recall) }}</td><td>{{ "%.2f"|format(r['f1-score']) }}</td><td>{{ r.support|int }}</td></tr>{% endfor %}</tbody></table></div>
+</section>
+<section class="box spaced"><h2>Confusion matrix</h2><p class="small">Rows are actual categories. Columns are predicted categories.</p>
+<div class="scroll"><table><thead><tr><th>Actual / predicted</th>{% for label in results.labels %}<th>{{ label|title }}</th>{% endfor %}</tr></thead>
+<tbody>{% for row in results.matrix %}<tr><th>{{ results.labels[loop.index0]|title }}</th>{% for n in row %}<td>{{ n }}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div>
+</section>
+<section class="box spaced"><h2>Held-out predictions</h2>
+{% for case in results.cases %}<details><summary>{{ case.id }}, {{ case.actual }} → {{ case.predicted }}, {{ 'Correct' if case.correct else 'Error' }}</summary><p>{{ case.text }}</p></details>{% endfor %}
+</section>
+<section class="box spaced"><h2>Terms associated with each class</h2>
+{% for label in results.labels %}<h4>{{ label|title }}</h4><div class="chips">{% for term in results.influential[label] %}<span>{{ term }}</span>{% endfor %}</div>{% endfor %}
+</section>
+<aside class="notice"><strong>Interpret cautiously</strong> A single test example changes accuracy substantially. Genre, source, text length and paraphrasing may drive results.</aside>
+{% endblock %}

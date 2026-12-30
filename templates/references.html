@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="intro"><p class="kicker">Sources / bibliography</p><h1>References</h1>
+<p>Source material and methods used in the Columbia Language and Humor Study.</p></section>
+<section class="box"><h2>Primary texts</h2>
+<h4>Reddit</h4>
+<p>r/Columbia. Selected posts supplied for the study. <a href="https://www.reddit.com/r/columbia/">Community page</a>. Individual post permalinks and publication dates were not supplied for every excerpt.</p>
+<ul>{% for r in rows if r.source == 'Reddit' %}<li>{{ r.id }}, {{ r.reference }}</li>{% endfor %}</ul>
+<h4>The Columbia Federalist</h4>
+<p>Selected satirical pieces supplied for the study. <a href="https://www.columbiafederalist.com/">Publication website</a>. Titles below identify the pieces; some titles are abbreviated in the corpus.</p>
+<ul>{% for r in rows if r.source == 'Federalist' %}<li>{{ r.id }}, {{ r.reference }}</li>{% endfor %}</ul>
+<h4>Humor Lab</h4>
+<p>Humor Lab teaching data. The HL identifiers below are study labels replacing original record identifiers. Associated images are outside this text-only analysis. Exact caption wording may remain recognizable.</p>
+<ul>{% for r in rows if r.source == 'Humor Lab' %}<li>{{ r.id }}, {{ r.reference }}</li>{% endfor %}</ul>
+</section>
+<section class="box spaced"><h2>Models and methods</h2>
+<p>Barbieri, F., Camacho-Collados, J., Espinosa Anke, L., and Neves, L. (2020). <a href="https://aclanthology.org/2020.findings-emnlp.148/">TweetEval: Unified Benchmark and Comparative Evaluation for Tweet Classification</a>. Findings of the Association for Computational Linguistics: EMNLP 2020, 1644–1650.</p>
+<p>Qwen Team (2025). <a href="https://arxiv.org/abs/2505.09388">Qwen3 Technical Report</a>. Model used <a href="https://huggingface.co/Qwen/Qwen3-1.7B">Qwen3-1.7B</a>.</p>
+<p>scikit-learn documentation. <a href="https://scikit-learn.org/stable/modules/generated/sklearn.feature_extraction.text.TfidfVectorizer.html">TfidfVectorizer</a>. Reference for TF-IDF feature extraction.</p>
+</section>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="intro"><p class="kicker">Methods / close comparison</p><h1>Text analysis</h1>
+<p>Compare actual source excerpts and inspect their linguistic features.</p></section>
+<p><a href="/guide">How to interpret the scores and measurements</a></p>
+<section class="box">
+<h2>Compare selected passages</h2>
+<p>Three examples are ready to inspect. Choose a different source passage in any column to update the comparison.</p>
+<form method="get" action="/analysis">
+<div class="passages">
+{% for row in selected %}
+<article class="passage">
+<label for="p{{ loop.index0 }}">Passage {{ loop.index }}</label>
+<select class="wide-select" id="p{{ loop.index0 }}" name="p{{ loop.index0 }}">
+{% for option in rows %}<option value="{{ option.id }}" {% if option.id == row.id %}selected{% endif %}>{{ option.source }}, {{ option.id }}, {{ option.reference }}</option>{% endfor %}
+</select>
+<p class="kicker">{{ row.source }}, {{ row.id }}</p>
+<h3 class="passage-title">{{ row.reference }}</h3>
+<p class="excerpt">{{ row.text }}</p>
+<p class="small">{{ row.features.words }} words, {{ row.features.question_marks }} question marks, {{ row.features.exclamation_marks }} exclamation marks</p>
+<p class="small">Sentiment probe positive score, {{ "%.3f"|format(row.positive_score) }}</p>
+</article>
+{% endfor %}
+</div>
+<button type="submit">Compare selected passages</button>
+<a class="reset-link" href="/analysis">Reset selection</a>
+</form>
+</section>
+<section class="box spaced"><h2>Lexical similarity</h2>
+<p>TF-IDF cosine similarity measures shared weighted words and phrases. A score of 1 indicates identical vectors. A score of 0 indicates no shared features.</p>
+<div class="scroll"><table><thead><tr><th>Passage</th><th>Passage 1</th><th>Passage 2</th><th>Passage 3</th></tr></thead>
+<tbody>{% for values in similarities %}<tr><th>Passage {{ loop.index }}</th>{% for value in values %}<td>{{ "%.4f"|format(value) }}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div>
+<p class="small">Scores are fitted against the 30 source excerpts. They describe lexical overlap and do not measure humor.</p>
+</section>
+<details class="box spaced"><summary>Compare your own text</summary>
+<form method="post"><label for="text">Passage for lexical comparison</label>
+<textarea id="text" name="text" rows="5" maxlength="4000" required>{{ text }}</textarea><button>Find related passages</button></form>
+{% if text %}<h3>Closest corpus passages</h3>
+{% for match in matches %}<article class="entry spaced"><p class="kicker">{{ match.source }}, {{ match.reference }}</p>
+<p>{{ match.text }}</p><p class="small">TF-IDF cosine similarity, {{ "%.4f"|format(match.score) }}</p></article>
+{% else %}<p>No shared vocabulary was found.</p>{% endfor %}{% endif %}
+</details>
+{% endblock %}

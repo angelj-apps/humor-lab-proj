@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="intro"><p class="kicker">Research collection</p><h1>Dataset explorer</h1>
+<p>Inspect the selected passages and their human annotations.</p></section>
+<div class="filters"><a href="/dataset" {% if genre == 'all' %}aria-current="page"{% endif %}>All</a>
+{% for label in labels %}<a href="/dataset?genre={{ label }}" {% if genre == label %}aria-current="page"{% endif %}>{{ label|title }}</a>{% endfor %}</div>
+<p class="small">{{ rows|length }} examples shown</p>
+<div class="entries">
+{% for row in rows %}
+<article class="entry"><div class="score"><span class="kicker">{{ row.genre }}</span><span class="small">{{ row.id }}</span></div>
+<p>{{ row.text }}</p><div class="chips"><span>{{ row.tone }}</span><span>{{ row.intent }}</span><span>{{ row.text_status }}</span></div>
+<p class="small">{{ row.reference }}</p>{% if row.notes %}<p class="small">{{ row.notes }}</p>{% endif %}</article>
+{% endfor %}
+</div>
+{% endblock %}

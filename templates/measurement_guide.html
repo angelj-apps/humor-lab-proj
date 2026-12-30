@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="intro"><p class="kicker">Methods / reference</p><h1>Measurement guide</h1>
+<p>How to read the figures in the Columbia Language and Humor Study.</p></section>
+<section class="box">
+<h2>Sentiment probe positive score</h2>
+<p>The score ranges from 0 to 1. A higher value means the frozen TweetEval probe assigns more weight to positive sentiment for the passage's Qwen representation. A lower value means less positive sentiment according to that probe.</p>
+<p>Qwen processes the text. We take the final token's layer-13 hidden state, apply the pretrained sentiment probe's scaling, and use its logistic regression weights to calculate the score.</p>
+<p>Layer 13 is a setting of the pretrained probe, selected using validation F1 on TweetEval. It is specific to this Qwen model and probe. The TweetEval paper describes the benchmark and does not prescribe layer 13.</p>
+<p>The score is not a humor rating, a measure of truth, or evidence of the writer's feelings. The probe was trained on sentiment data and may be poorly calibrated for satire or captions.</p>
+<p>Additional caveats</p>
+<ul>
+<li>The score is the logistic probe's positive-class output, not a verified probability that a reader will perceive positive sentiment.</li>
+<li>We use the final token, which can be sensitive to punctuation and wording. Text is truncated at 256 model tokens if necessary.</li>
+<li>We have no independent sentiment or humor labels for these excerpts, so we cannot estimate accuracy on this corpus.</li>
+<li>Irony, mixed sentiment and missing images or thread context can change interpretation.</li>
+</ul>
+{% if example %}<aside class="notice"><strong>Corpus example</strong> {{ example.reference }} has a positive score of {{ "%.3f"|format(example.positive_score) }}. This is the probe's output for the selected excerpt.</aside>{% endif %}
+</section>
+<section class="box spaced"><h2>Word count and normalized rates</h2>
+<p>Word count is the number of word tokens found by the study's regular expression. Question marks and exclamation marks are counted directly. Pronouns are counted from a fixed list of common personal pronouns.</p>
+<p>Rates per 100 words equal the count divided by the passage's word count, multiplied by 100. A passage with one question mark and 20 words has 5 question marks per 100 words. A single mark has a larger effect on a short caption.</p>
+</section>
+<section class="box spaced"><h2>TF-IDF cosine similarity</h2>
+<p>TF-IDF weights words and two-word phrases by their frequency in a passage and their rarity across the 30 records. Cosine similarity compares the resulting vectors.</p>
+<p>A value near 0 indicates little shared weighted vocabulary. A value near 1 indicates very similar vectors. Shared wording can raise the score even when meanings differ. A passage compared with itself normally scores 1.</p>
+</section>
+<section class="box spaced"><h2>Source averages</h2>
+<p>The evaluation table averages each record's measurement within its source group. Each record receives equal weight. These averages describe the selected excerpts, and their differences may reflect length, topic or writing conventions.</p>
+</section>
+{% endblock %}

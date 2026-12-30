@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="intro"><p class="kicker">Results / descriptive analysis</p><h1>Source comparison</h1>
+<p>Compare observed linguistic features across the selected source excerpts.</p></section>
+<p><a href="/guide">Read the measurement guide</a></p>
+<section class="box spaced">
+<h2>What role does sentiment classification play?</h2>
+<p><strong>Yes, the probe performs sentiment classification.</strong> The study applies an existing classifier to the selected texts. It does not train a sentiment classifier on these 30 records or evaluate humor detection.</p>
+<ol>
+<li>Qwen converts each passage into hidden-state vectors.</li>
+<li>We take the final token's representation at layer 13. The pretrained probe uses this layer based on validation F1 on TweetEval. The benchmark paper does not prescribe this layer.</li>
+<li>The fitted scaler and logistic regression probe transform that vector into a positive-sentiment score.</li>
+<li>We summarize those scores alongside word and punctuation measurements for each source.</li>
+</ol>
+<p>The score is a model estimate transferred from TweetEval. We have no independent sentiment labels for these excerpts, so we cannot measure its accuracy here. Satire can reverse literal sentiment, and captions may depend on images.</p>
+<p>Our comparison is descriptive. A difference in scores can reflect source conventions, topic or wording. It cannot establish which source is funnier.</p>
+<p>The probe scores are uncalibrated for these sources. The <a href="/guide">Measurement guide</a> explains token selection, scaling and additional caveats.</p>
+</section>
+<section class="box"><h2>Language features</h2>
+<div class="scroll"><table><thead><tr><th>Source</th><th>n</th><th>Mean words</th><th>Questions / 100 words</th><th>Exclamations / 100 words</th><th>Pronouns / 100 words</th><th>Mean probe score</th></tr></thead>
+<tbody>{% for s in data.summary %}<tr><th>{{ s.source }}</th><td>{{ s.count }}</td><td>{{ "%.1f"|format(s.means.words) }}</td><td>{{ "%.2f"|format(s.means.questions_per_100_words) }}</td><td>{{ "%.2f"|format(s.means.exclamations_per_100_words) }}</td><td>{{ "%.2f"|format(s.means.pronouns_per_100_words) }}</td><td>{{ "%.3f"|format(s.mean_positive_score) }}</td></tr>{% endfor %}</tbody></table></div>
+</section>
+<section class="box spaced"><h2>Interpretation</h2>
+<p>Very short captions can produce unstable rates. The table describes the selected records only. For calculation details, see the <a href="/guide">Measurement guide</a>.</p>
+</section>
+{% endblock %}

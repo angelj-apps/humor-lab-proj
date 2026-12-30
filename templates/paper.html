@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="intro"><p class="kicker">Independent study</p><h1>Columbia Language and Humor Study</h1>
+<p>A descriptive NLP study of discussion, satire and short humor captions.</p></section>
+<section class="box"><h2>Abstract</h2>
+<p>This study compares 30 selected texts from three Columbia-related settings. It measures surface language features and applies a previously trained sentiment probe to Qwen representations. The analysis describes differences within this collection and examines how text length and source conventions complicate interpretation.</p></section>
+<section class="box spaced"><h2>1. Aim and research questions</h2>
+<p>The aim is to investigate how language varies across practical student discussion, intentional campus satire and short humor captions.</p>
+<ol>
+<li>How do word counts, punctuation and pronoun rates vary across the selected sources?</li>
+<li>What sentiment scores does an existing probe assign to these excerpts?</li>
+<li>How much shared vocabulary can be observed between individual passages?</li>
+</ol>
+<p>The contribution is a reproducible comparison and close-reading tool for the Humor Lab. Humor detection is outside the scope of the study.</p>
+</section>
+<section class="box spaced"><h2>2. Materials and sampling</h2>
+<p>The collection contains ten r/Columbia excerpts, ten Columbia Federalist excerpts and ten public captions from the Humor Lab teaching snapshot. The records were selected by hand. The intended recent-campus window was approximately six months, with dates not independently verified for every record.</p>
+<p>Reddit posts often seek advice or describe an experience. Federalist pieces are written as satire. Captions are short and can depend on an image. The analysis uses text excerpts and excludes usernames.</p>
+<p><a href="/corpus">Inspect the research corpus</a></p>
+</section>
+<section class="box spaced"><h2>3. Methodology</h2>
+<h4>Surface features</h4>
+<p>Count word tokens, question marks, exclamation marks and a fixed list of personal pronouns. Normalize punctuation and pronoun counts per 100 words within each record, then average within each source.</p>
+<h4>Lexical comparison</h4>
+<p>Fit TF-IDF to words and two-word phrases in the corpus. Compare passage vectors using cosine similarity. The interactive comparison shows shared weighted vocabulary.</p>
+<h4>Pretrained sentiment probe</h4>
+<p>Extract the final token's layer-13 Qwen representation. Apply the scaler and logistic regression weights from the earlier TweetEval study. Layer 13 was selected by validation F1 in that study. The resulting score estimates positive sentiment according to the transferred probe.</p>
+<p>No classifier was trained on the 30 excerpts. The probe's accuracy on this collection is unknown.</p>
+</section>
+<section class="box spaced"><h2>4. Findings</h2>
+<div class="scroll"><table><thead><tr><th>Source</th><th>Records</th><th>Mean words</th><th>Mean positive score</th></tr></thead>
+<tbody>{% for s in data.summary %}<tr><th>{{ s.source }}</th><td>{{ s.count }}</td><td>{{ "%.1f"|format(s.means.words) }}</td><td>{{ "%.3f"|format(s.mean_positive_score) }}</td></tr>{% endfor %}</tbody></table></div>
+<p>In this collection, captions are shorter on average than the other excerpts. The probe assigns different mean scores to the three groups. These are descriptive outputs from the probe and cannot establish differences in humor.</p>
+<p><a href="/evaluation">Review the full measurements</a>, <a href="/analysis">Compare individual passages</a></p>
+</section>
+<section class="box spaced"><h2>5. Limitations</h2>
+<ul>
+<li>The sample is small and hand-selected. It cannot represent all Columbia writing.</li>
+<li>Source, topic, excerpt selection and length are intertwined. Normalizing counts does not remove those differences.</li>
+<li>A single punctuation mark can produce a large rate in a short caption.</li>
+<li>Sentiment and humor are different constructs. The probe may misread irony and is unvalidated on these sources.</li>
+<li>Images, complete threads and surrounding article context are absent.</li>
+</ul>
+</section>
+<section class="box spaced"><h2>6. Conclusion and future work</h2>
+<p>The study provides a documented way to inspect language across three communication settings. Further work could collect more independently sampled texts, retain image context and ask human reviewers to annotate humor techniques before testing any humor classifier.</p>
+</section>
+<section class="box spaced"><h2>References and reproducibility</h2>
+<p>See the <a href="/references">references</a> for source records, Qwen, TweetEval and the analysis tools. The project includes the source corpus, extraction script and saved measurements.</p>
+</section>
+{% endblock %}

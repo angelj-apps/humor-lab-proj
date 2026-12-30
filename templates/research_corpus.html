@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="intro"><p class="kicker">Materials / source excerpts</p><h1>Research corpus</h1>
+<p>Selected excerpts from r/Columbia, the Columbia Federalist and the Humor Lab teaching captions.</p></section>
+<div class="filters">{% for value in ['all','Reddit','Federalist','Humor Lab'] %}<a href="/corpus?style={{ value|urlencode }}" {% if style == value %}aria-current="page"{% endif %}>{{ value|title }}</a>{% endfor %}</div>
+<p class="small">{{ rows|length }} records, Short excerpts and captions</p>
+{% for row in rows %}<article class="entry spaced"><p class="kicker">{{ row.source }}, {{ row.id }}</p><h3>{{ row.reference }}</h3>
+<p>{{ row.text }}</p><p class="small">{{ row.features.words }} words, Probe positive score {{ "%.3f"|format(row.positive_score) }}</p></article>{% endfor %}
+<aside class="notice"><strong>Provenance</strong> Reddit and Federalist excerpts were selected from the material supplied for this study. Captions are from the Humor Lab teaching data and use study labels. Original wording may still be recognizable. Excerpts do not represent complete threads or articles.</aside>
+{% endblock %}

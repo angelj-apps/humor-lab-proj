@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="intro"><p class="kicker">Results / descriptive analysis</p><h1>Study evaluation</h1>
+<p>Within-scenario contrasts compare the proximity of dry and satirical passages to the serious version.</p></section>
+<section class="box"><h2>Paired contrasts</h2>
+<p>For each layer, subtract serious–satire cosine similarity from serious–dry similarity. Positive values favor the dry version.</p>
+<div class="scroll"><table><thead><tr><th>Layer</th><th>Mean</th><th>Median</th><th>Range</th><th>Positive</th><th>Negative</th></tr></thead>
+<tbody>{% for c in findings.comparisons %}<tr><th>{{ c.layer }}</th><td>{{ "%+.4f"|format(c.mean_difference) }}</td><td>{{ "%+.4f"|format(c.median_difference) }}</td><td>{{ "%.4f"|format(c.min_difference) }} to {{ "%.4f"|format(c.max_difference) }}</td><td>{{ c.positive }}</td><td>{{ c.negative }}</td></tr>{% endfor %}</tbody></table></div></section>
+<section class="box spaced"><h2>Scenario-level evidence</h2>
+{% for c in findings.comparisons %}<details><summary>Layer {{ c.layer }}, inspect ten contrasts</summary>
+<table><thead><tr><th>Scenario</th><th>Difference</th></tr></thead><tbody>
+{% for s in c.scenarios %}<tr><th>{{ s.name }}</th><td>{{ "%+.4f"|format(s.difference) }}</td></tr>{% endfor %}</tbody></table></details>{% endfor %}
+</section>
+<section class="box spaced"><h2>Interpretation and threats to validity</h2>
+<p>These contrasts describe ten authored scenarios. They do not establish a population effect or a measure of humor. Middle-layer cosine scores are close to one, making small differences difficult to interpret.</p>
+<p>Style versions differ in length, vocabulary and institutional voice. The study has no independent humor ratings or length-matched controls. Model geometry can also affect cosine similarity. A larger independently annotated sample and additional controls would be needed for stronger conclusions.</p>
+<h4>Length check</h4><p>{% for style in ['serious','dry','satirical'] %}{{ style|title }} mean {{ findings.word_counts[style].mean }} words{% if not loop.last %}, {% endif %}{% endfor %}</p>
+</section>
+{% endblock %}

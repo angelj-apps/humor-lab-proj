@@ -1,47 +1,45 @@
-# Campus Humor NLP Lab
+# Columbia Language and Humor Study
 
-A local, exploratory NLP study for Design with Gen AI. The Flask website uses a trained TF-IDF and logistic regression pipeline to distinguish discussion, satire and short captions.
+An exploratory NLP study comparing language across r/Columbia discussions, Columbia Federalist satire and Humor Lab captions.
 
-## Run on Windows
+The project examines 30 selected excerpts using linguistic features, TF-IDF similarity and a transferred sentiment probe. It does not train or validate a humor detector.
 
-Double-click **Open Campus Humor Lab.vbs** to open the website without a terminal. The launcher uses the existing Python environment and opens your browser. If that environment is missing, use the setup commands below.
+## Explore the website
 
-From this folder, with Python 3.11 installed, run
+The local Flask app includes Study Overview, Text Analysis, Research Corpus, Study Evaluation, Measurement Guide and References.
+
+### Windows setup
+
+With Python 3.11 installed, run from this folder
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe nlp_model.py
 .\.venv\Scripts\python.exe app.py
 ```
 
-Open http://127.0.0.1:5000 in your browser. Stop the server with Ctrl+C.
+Open [http://127.0.0.1:5000](http://127.0.0.1:5000). Stop the server with Ctrl+C.
 
-The existing environment in this folder is ready to use. If it is already installed, run only the last command. The earlier standalone HTML prototype remains in `index.html` and is separate from the Python app.
+After setup, double-click `Open Campus Humor Lab.vbs` to launch without a terminal. The launcher requires the local `.venv` environment.
 
-## Demonstrate the project
+## Research materials
 
-1. On **Analyzer**, paste a short passage and select **Analyze passage**.
-2. Inspect the predicted category, model scores and influential terms.
-3. On **Dataset**, filter the 30 records by source category and inspect their annotations.
-4. On **Evaluation**, review the held-out metrics, baseline, confusion matrix and errors.
+- [Project specification](PROJECT_SPEC.md)
+- [Research report](RESEARCH_REPORT.md)
+- [Source excerpts and references](source_corpus.py)
+- [Saved measurements](source_results.json)
+- [Analysis script](source_analysis.py)
+- [Model extraction code](representations.py)
+- [Saved sentiment probe](sentiment_probe_layer13.json)
 
-## Reproduce
+The website uses saved Qwen measurements. The interface does not require a GPU or a live model download.
 
-`prepare_data.py` writes the curated `dataset.csv`. Run it only when you intend to regenerate the CSV from the curated entries. Then run `nlp_model.py` to rebuild the model and evaluation. Restart the website after retraining.
+## Reproduce the measurements
 
-The split uses seed 42, 21 training examples and 9 test examples. Feature extraction is fitted on training text only. The saved model uses the training split for consistency with the evaluation.
+To regenerate model scores, use an environment with PyTorch, Transformers, NumPy and scikit-learn, plus locally cached Qwen3-1.7B weights. Run `source_analysis.py` from this folder. It writes `source_results.json`. Restart the website to view updated results.
 
-## Files
+The sentiment probe is a separate saved linear classifier using Qwen layer-13 representations. TweetEval supplies the sentiment benchmark. Its paper does not supply these probe weights.
 
-- `PROJECT_SPEC.md` — approved scope
-- `dataset.csv` — 30 annotated records
-- `prepare_data.py` — curated dataset generator
-- `nlp_model.py` — training, evaluation and prediction
-- `app.py`, `templates/`, `static/` — website
-- `results.json` — actual held-out evaluation
-- `RESEARCH_REPORT.md` — findings and limitations
+## Limitations
 
-## Important limits
-
-This is classical NLP. It uses no live generative model or paid API. The categories describe source genres, and the small sample cannot establish whether a passage is funny. The discussion and satire examples are paraphrases of material supplied for the project. Caption text comes from the local teaching snapshot and lacks image context.
+The sample is small and hand-selected. Excerpts differ in length, topic and context. Captions may depend on images. Sentiment scores have not been validated against human labels for these texts and do not measure humor. Caption IDs have been replaced with study labels in the project files. Exact caption wording may still be searchable.

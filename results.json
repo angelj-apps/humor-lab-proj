@@ -1,0 +1,194 @@
+{
+  "seed": 42,
+  "labels": [
+    "discussion",
+    "satire",
+    "caption"
+  ],
+  "train_count": 21,
+  "test_count": 9,
+  "train_ids": [
+    "E17",
+    "E22",
+    "E23",
+    "E29",
+    "E06",
+    "E01",
+    "E28",
+    "E05",
+    "E02",
+    "E21",
+    "E30",
+    "E16",
+    "E26",
+    "E19",
+    "E08",
+    "E20",
+    "E13",
+    "E09",
+    "E11",
+    "E14",
+    "E04"
+  ],
+  "test_ids": [
+    "E27",
+    "E18",
+    "E12",
+    "E07",
+    "E24",
+    "E03",
+    "E15",
+    "E25",
+    "E10"
+  ],
+  "accuracy": 0.6666666666666666,
+  "baseline_accuracy": 0.3333333333333333,
+  "baseline_label": "caption",
+  "report": {
+    "discussion": {
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1-score": 0.6666666666666666,
+      "support": 3.0
+    },
+    "satire": {
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "f1-score": 0.8,
+      "support": 3.0
+    },
+    "caption": {
+      "precision": 1.0,
+      "recall": 0.3333333333333333,
+      "f1-score": 0.5,
+      "support": 3.0
+    },
+    "accuracy": 0.6666666666666666,
+    "macro avg": {
+      "precision": 0.8333333333333334,
+      "recall": 0.6666666666666666,
+      "f1-score": 0.6555555555555556,
+      "support": 9.0
+    },
+    "weighted avg": {
+      "precision": 0.8333333333333334,
+      "recall": 0.6666666666666666,
+      "f1-score": 0.6555555555555556,
+      "support": 9.0
+    }
+  },
+  "matrix": [
+    [
+      3,
+      0,
+      0
+    ],
+    [
+      1,
+      2,
+      0
+    ],
+    [
+      2,
+      0,
+      1
+    ]
+  ],
+  "influential": {
+    "caption": [
+      "love",
+      "you",
+      "your",
+      "but",
+      "learning but",
+      "an more",
+      "love an",
+      "but love"
+    ],
+    "discussion": [
+      "student",
+      "asks",
+      "to",
+      "student asks",
+      "time",
+      "class",
+      "makes",
+      "difficult"
+    ],
+    "satire": [
+      "with",
+      "of",
+      "announcement",
+      "mock",
+      "of protection",
+      "protection",
+      "bathroom",
+      "undignified"
+    ]
+  },
+  "cases": [
+    {
+      "id": "E27",
+      "text": "when campus wifi freezes right as they call on you during the video call",
+      "actual": "caption",
+      "predicted": "caption",
+      "correct": true
+    },
+    {
+      "id": "E18",
+      "text": "A fictional character celebrates destroying a residence hall, then discovers that finding housing in New York is difficult.",
+      "actual": "satire",
+      "predicted": "discussion",
+      "correct": false
+    },
+    {
+      "id": "E12",
+      "text": "A fictional trustee justifies closed campus gates by claiming that designer handbags require special protection.",
+      "actual": "satire",
+      "predicted": "satire",
+      "correct": true
+    },
+    {
+      "id": "E07",
+      "text": "A student built a virtual academic advisor after frustrating advising experiences and asks peers to test it.",
+      "actual": "discussion",
+      "predicted": "discussion",
+      "correct": true
+    },
+    {
+      "id": "E24",
+      "text": "thinking it's a charge on my student account until the minus says refund",
+      "actual": "caption",
+      "predicted": "discussion",
+      "correct": false
+    },
+    {
+      "id": "E03",
+      "text": "A student describes an unusual conversation about a puppy and asks whether others have had a similar encounter.",
+      "actual": "discussion",
+      "predicted": "discussion",
+      "correct": true
+    },
+    {
+      "id": "E15",
+      "text": "A mock survival guide treats a visit from divorced parents as an elaborate scheduling emergency.",
+      "actual": "satire",
+      "predicted": "satire",
+      "correct": true
+    },
+    {
+      "id": "E25",
+      "text": "why am i trying to look hot for a doorbell",
+      "actual": "caption",
+      "predicted": "discussion",
+      "correct": false
+    },
+    {
+      "id": "E10",
+      "text": "An incoming student has seen many negative accounts of campus life and asks for positive experiences and advice about making friends.",
+      "actual": "discussion",
+      "predicted": "discussion",
+      "correct": true
+    }
+  ]
+}

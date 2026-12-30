@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="intro"><p class="kicker">Columbia language study</p><h1>Campus Humor Explorer</h1>
+<p>How does language vary across student discussion, campus satire and short humor captions?</p></section>
+<section class="box">
+<h2>Research rationale</h2>
+<p>Columbia provides a shared cultural setting with several distinct spaces for writing. The project draws on three of them to explore how humor can appear alongside practical communication.</p>
+<p>This study investigates how language varies across three Columbia-related settings with different relationships to humor. Comparing linguistic features, lexical similarity and sentiment estimates helps describe the language surrounding informal expression and intentional satire. These measurements provide a starting point for examining humor's linguistic context.</p>
+<h4>Why these sources?</h4>
+<ul>
+<li><strong>r/Columbia</strong> is an unofficial community forum. In the selected posts, students often ask for advice, explain a frustration or share an experience. Some use dry or lighthearted phrasing while pursuing a genuine answer.</li>
+<li><strong>The Columbia Federalist</strong> publishes intentional satire. Its fictional announcements, exaggerated premises and comic verse offer examples of deliberate humorous writing.</li>
+<li><strong>Humor Lab captions</strong> compress expression into short, often image-dependent language. Their compact phrasing offers another comparison point in the study of humor.</li>
+</ul>
+<h4>Why collect a recent, local sample?</h4>
+<p>The collection focused on Columbia-related material from roughly the preceding six months, according to the researcher's selection. A shared setting and recent time window make campus references more comparable. Individual publication dates were not independently verified for every record.</p>
+<p>The sample offers range within one community. It is small and hand-selected and cannot establish how funny r/Columbia is relative to other subreddits.</p>
+</section>
+<section class="box spaced" id="research-methods">
+<h2>Aims and research questions</h2>
+<p>The aim is to document how language varies across three Columbia-related communication settings.</p>
+<ol>
+<li>How do word counts, punctuation and pronoun rates vary in the selected texts?</li>
+<li>What sentiment scores does an existing probe assign to these excerpts?</li>
+<li>Which passages share weighted vocabulary?</li>
+</ol>
+<h3 class="passage-title">Methodology</h3>
+<p>We count words, question marks, exclamation marks and a fixed list of personal pronouns. Counts are normalized per 100 words within each record and averaged by source. TF-IDF word and phrase vectors support cosine comparison.</p>
+<p>For sentiment, we apply a pretrained TweetEval probe to the final token's Qwen layer-13 representation. Layer selection used validation F1 on TweetEval. No model was trained on these 30 excerpts.</p>
+<p><a href="/guide">Measurement guide</a>, <a href="/evaluation">Results and interpretation</a></p>
+</section>
+<section class="box spaced"><h2>Corpus at a glance</h2>
+<div class="metrics">{% for s in data.summary %}<div class="entry"><p class="kicker">{{ s.source }}</p><h3>{{ s.count }} records</h3><p>{{ "%.1f"|format(s.means.words) }} words per record on average</p></div>{% endfor %}</div>
+<p><a href="/corpus">Inspect the source corpus</a>, <a href="/evaluation">Review the measurements</a></p>
+</section>
+<section class="box spaced"><h2>Limitations and next steps</h2>
+<p>The sample is hand-selected and small. Normalization cannot remove differences in topic, length or source conventions. Sentiment scores are unvalidated for these texts, and irony can reverse literal sentiment.</p>
+<p>Further work could use independently sampled texts, retain image context and collect human annotations before testing humor detection.</p>
+<p><a href="/references">References and source provenance</a></p></section>
+{% endblock %}

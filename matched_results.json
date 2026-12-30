@@ -1,0 +1,412 @@
+{
+  "model": "Qwen/Qwen3-1.7B",
+  "device": "cuda",
+  "pooling": "mean_non_padding",
+  "layers": [
+    0,
+    14,
+    28
+  ],
+  "texts": [
+    {
+      "scenario": "Campus seating",
+      "style": "serious",
+      "text": "I cannot find a comfortable seat in the library."
+    },
+    {
+      "scenario": "Campus seating",
+      "style": "dry",
+      "text": "My library research now focuses on locating a chair with padding."
+    },
+    {
+      "scenario": "Campus seating",
+      "style": "satirical",
+      "text": "The university has commissioned a committee to study the feasibility of cushions."
+    },
+    {
+      "scenario": "Registration",
+      "style": "serious",
+      "text": "The registration system does not recognize my prerequisite."
+    },
+    {
+      "scenario": "Registration",
+      "style": "dry",
+      "text": "Apparently my prerequisite needs its own prerequisite."
+    },
+    {
+      "scenario": "Registration",
+      "style": "satirical",
+      "text": "The registrar is pleased to announce a new prerequisite for checking prerequisites."
+    },
+    {
+      "scenario": "Finals travel",
+      "style": "serious",
+      "text": "My final exam ends just before my holiday flight."
+    },
+    {
+      "scenario": "Finals travel",
+      "style": "dry",
+      "text": "My exam and my flight are competing for the same afternoon."
+    },
+    {
+      "scenario": "Finals travel",
+      "style": "satirical",
+      "text": "The university has extended finals to offer students an immersive holiday experience."
+    },
+    {
+      "scenario": "Film crew",
+      "style": "serious",
+      "text": "A film crew redirected me on my way to class."
+    },
+    {
+      "scenario": "Film crew",
+      "style": "dry",
+      "text": "I went to class and accidentally became a background actor."
+    },
+    {
+      "scenario": "Film crew",
+      "style": "satirical",
+      "text": "The university has added mandatory pedestrian detours to its film curriculum."
+    },
+    {
+      "scenario": "Shared gym",
+      "style": "serious",
+      "text": "A private class reserved the gym room I wanted to use."
+    },
+    {
+      "scenario": "Shared gym",
+      "style": "dry",
+      "text": "Today's workout was waiting outside the workout room."
+    },
+    {
+      "scenario": "Shared gym",
+      "style": "satirical",
+      "text": "The gym announces expanded access to viewing the weight room through its doors."
+    },
+    {
+      "scenario": "Club choice",
+      "style": "serious",
+      "text": "I have time to join only one campus club."
+    },
+    {
+      "scenario": "Club choice",
+      "style": "dry",
+      "text": "I need to update my r\u00e9sum\u00e9 before joining the professional gaming club."
+    },
+    {
+      "scenario": "Club choice",
+      "style": "satirical",
+      "text": "The new leisure society requires three references and an internship."
+    },
+    {
+      "scenario": "Academic advising",
+      "style": "serious",
+      "text": "A student built a tool to help with course advising."
+    },
+    {
+      "scenario": "Academic advising",
+      "style": "dry",
+      "text": "My backup plan for getting advising help is to become an engineer."
+    },
+    {
+      "scenario": "Academic advising",
+      "style": "satirical",
+      "text": "The advising office is delighted to introduce an automated message directing students to advising."
+    },
+    {
+      "scenario": "Graduation dinner",
+      "style": "serious",
+      "text": "The graduation dinner invitation does not list a time."
+    },
+    {
+      "scenario": "Graduation dinner",
+      "style": "dry",
+      "text": "Graduation is confirmed. Time is still under review."
+    },
+    {
+      "scenario": "Graduation dinner",
+      "style": "satirical",
+      "text": "The university invites graduates to a ceremony at a time to be determined after graduation."
+    },
+    {
+      "scenario": "Campus wifi",
+      "style": "serious",
+      "text": "The campus Wi-Fi failed during a video discussion."
+    },
+    {
+      "scenario": "Campus wifi",
+      "style": "dry",
+      "text": "The Wi-Fi chose my answer as its moment to retire."
+    },
+    {
+      "scenario": "Campus wifi",
+      "style": "satirical",
+      "text": "Campus IT celebrates connectivity by scheduling a pause whenever students speak."
+    },
+    {
+      "scenario": "Dining hall",
+      "style": "serious",
+      "text": "The dining hall closed before I arrived for dinner."
+    },
+    {
+      "scenario": "Dining hall",
+      "style": "dry",
+      "text": "I made it to dinner just in time to see the lights turn off."
+    },
+    {
+      "scenario": "Dining hall",
+      "style": "satirical",
+      "text": "The dining office announces an exciting new meal option consisting entirely of a closed door."
+    }
+  ],
+  "tfidf": [
+    {
+      "scenario": "Campus seating",
+      "serious_dry": 0.05516164120020856,
+      "serious_satirical": 0.01954259223279169,
+      "dry_satirical": 0.0
+    },
+    {
+      "scenario": "Registration",
+      "serious_dry": 0.19854052768169275,
+      "serious_satirical": 0.054185345389172225,
+      "dry_satirical": 0.08958191114937626
+    },
+    {
+      "scenario": "Finals travel",
+      "serious_dry": 0.1737082341358807,
+      "serious_satirical": 0.04718436248687525,
+      "dry_satirical": 0.007456652740029043
+    },
+    {
+      "scenario": "Film crew",
+      "serious_dry": 0.11797369203295902,
+      "serious_satirical": 0.061896791363897065,
+      "dry_satirical": 0.012120584190918427
+    },
+    {
+      "scenario": "Shared gym",
+      "serious_dry": 0.053448211741772354,
+      "serious_satirical": 0.15557393119248975,
+      "dry_satirical": 0.05115489424722003
+    },
+    {
+      "scenario": "Club choice",
+      "serious_dry": 0.06423965724237049,
+      "serious_satirical": 0.0,
+      "dry_satirical": 0.007872194727518855
+    },
+    {
+      "scenario": "Academic advising",
+      "serious_dry": 0.10115594708745315,
+      "serious_satirical": 0.09421271967134515,
+      "dry_satirical": 0.1272219702454684
+    },
+    {
+      "scenario": "Graduation dinner",
+      "serious_dry": 0.08705495819111922,
+      "serious_satirical": 0.08107829649987121,
+      "dry_satirical": 0.06701871221456933
+    },
+    {
+      "scenario": "Campus wifi",
+      "serious_dry": 0.16560109975914045,
+      "serious_satirical": 0.0429366987898855,
+      "dry_satirical": 0.0
+    },
+    {
+      "scenario": "Dining hall",
+      "serious_dry": 0.04954449011154272,
+      "serious_satirical": 0.14590973448511446,
+      "dry_satirical": 0.0061243781113165694
+    }
+  ],
+  "representations": {
+    "0": [
+      {
+        "scenario": "Campus seating",
+        "serious_dry": 0.5998580455780029,
+        "serious_satirical": 0.5898786187171936,
+        "dry_satirical": 0.5016133785247803
+      },
+      {
+        "scenario": "Registration",
+        "serious_dry": 0.4814872741699219,
+        "serious_satirical": 0.5666846036911011,
+        "dry_satirical": 0.4255494475364685
+      },
+      {
+        "scenario": "Finals travel",
+        "serious_dry": 0.6323121190071106,
+        "serious_satirical": 0.37578678131103516,
+        "dry_satirical": 0.3623145818710327
+      },
+      {
+        "scenario": "Film crew",
+        "serious_dry": 0.568701446056366,
+        "serious_satirical": 0.3938640356063843,
+        "dry_satirical": 0.3701399564743042
+      },
+      {
+        "scenario": "Shared gym",
+        "serious_dry": 0.42523372173309326,
+        "serious_satirical": 0.5597277879714966,
+        "dry_satirical": 0.4266167879104614
+      },
+      {
+        "scenario": "Club choice",
+        "serious_dry": 0.5968654155731201,
+        "serious_satirical": 0.4283871054649353,
+        "dry_satirical": 0.3960435390472412
+      },
+      {
+        "scenario": "Academic advising",
+        "serious_dry": 0.6143070459365845,
+        "serious_satirical": 0.5645651817321777,
+        "dry_satirical": 0.5603418350219727
+      },
+      {
+        "scenario": "Graduation dinner",
+        "serious_dry": 0.525138795375824,
+        "serious_satirical": 0.6592260599136353,
+        "dry_satirical": 0.5511016845703125
+      },
+      {
+        "scenario": "Campus wifi",
+        "serious_dry": 0.5146133899688721,
+        "serious_satirical": 0.33014971017837524,
+        "dry_satirical": 0.26297155022621155
+      },
+      {
+        "scenario": "Dining hall",
+        "serious_dry": 0.5088664889335632,
+        "serious_satirical": 0.5039162635803223,
+        "dry_satirical": 0.4457506537437439
+      }
+    ],
+    "14": [
+      {
+        "scenario": "Campus seating",
+        "serious_dry": 0.9986851811408997,
+        "serious_satirical": 0.9979814887046814,
+        "dry_satirical": 0.9983994364738464
+      },
+      {
+        "scenario": "Registration",
+        "serious_dry": 0.9991036653518677,
+        "serious_satirical": 0.9986170530319214,
+        "dry_satirical": 0.9981920719146729
+      },
+      {
+        "scenario": "Finals travel",
+        "serious_dry": 0.9990038871765137,
+        "serious_satirical": 0.9983376264572144,
+        "dry_satirical": 0.9981447458267212
+      },
+      {
+        "scenario": "Film crew",
+        "serious_dry": 0.9988703727722168,
+        "serious_satirical": 0.9983927011489868,
+        "dry_satirical": 0.9979873299598694
+      },
+      {
+        "scenario": "Shared gym",
+        "serious_dry": 0.9986673593521118,
+        "serious_satirical": 0.9980648159980774,
+        "dry_satirical": 0.9978548288345337
+      },
+      {
+        "scenario": "Club choice",
+        "serious_dry": 0.9979267120361328,
+        "serious_satirical": 0.9984506964683533,
+        "dry_satirical": 0.9974781274795532
+      },
+      {
+        "scenario": "Academic advising",
+        "serious_dry": 0.9984874129295349,
+        "serious_satirical": 0.9976689219474792,
+        "dry_satirical": 0.9980138540267944
+      },
+      {
+        "scenario": "Graduation dinner",
+        "serious_dry": 0.9989383816719055,
+        "serious_satirical": 0.9980655908584595,
+        "dry_satirical": 0.9979695081710815
+      },
+      {
+        "scenario": "Campus wifi",
+        "serious_dry": 0.9987372159957886,
+        "serious_satirical": 0.9983934164047241,
+        "dry_satirical": 0.998284101486206
+      },
+      {
+        "scenario": "Dining hall",
+        "serious_dry": 0.9978235960006714,
+        "serious_satirical": 0.9973422884941101,
+        "dry_satirical": 0.9970535635948181
+      }
+    ],
+    "28": [
+      {
+        "scenario": "Campus seating",
+        "serious_dry": 0.9661521911621094,
+        "serious_satirical": 0.9505511522293091,
+        "dry_satirical": 0.9671334028244019
+      },
+      {
+        "scenario": "Registration",
+        "serious_dry": 0.9731698036193848,
+        "serious_satirical": 0.9632853269577026,
+        "dry_satirical": 0.9473023414611816
+      },
+      {
+        "scenario": "Finals travel",
+        "serious_dry": 0.9746514558792114,
+        "serious_satirical": 0.9488152861595154,
+        "dry_satirical": 0.952004611492157
+      },
+      {
+        "scenario": "Film crew",
+        "serious_dry": 0.9652060866355896,
+        "serious_satirical": 0.9407082200050354,
+        "dry_satirical": 0.9233520030975342
+      },
+      {
+        "scenario": "Shared gym",
+        "serious_dry": 0.9663638472557068,
+        "serious_satirical": 0.9440870881080627,
+        "dry_satirical": 0.9411203861236572
+      },
+      {
+        "scenario": "Club choice",
+        "serious_dry": 0.9561825394630432,
+        "serious_satirical": 0.9661329984664917,
+        "dry_satirical": 0.9356666207313538
+      },
+      {
+        "scenario": "Academic advising",
+        "serious_dry": 0.9554914236068726,
+        "serious_satirical": 0.954128086566925,
+        "dry_satirical": 0.9639934301376343
+      },
+      {
+        "scenario": "Graduation dinner",
+        "serious_dry": 0.9543545246124268,
+        "serious_satirical": 0.9716444611549377,
+        "dry_satirical": 0.9530128240585327
+      },
+      {
+        "scenario": "Campus wifi",
+        "serious_dry": 0.9518429040908813,
+        "serious_satirical": 0.9697962999343872,
+        "dry_satirical": 0.9643964171409607
+      },
+      {
+        "scenario": "Dining hall",
+        "serious_dry": 0.957910418510437,
+        "serious_satirical": 0.939031720161438,
+        "dry_satirical": 0.92545485496521
+      }
+    ]
+  }
+}

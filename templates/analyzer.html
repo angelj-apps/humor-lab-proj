@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="intro"><p class="kicker">Language analysis</p><h1>Text analyzer</h1>
+<p>Explore how a lightweight classifier distinguishes campus discussion, satire and short captions.</p></section>
+<div class="layout">
+<section class="box"><h2>Passage</h2>
+<form method="post">
+<label for="text">Enter a short passage</label>
+<textarea id="text" name="text" maxlength="4000" rows="8" placeholder="Paste a campus-related passage here…" required>{{ text }}</textarea>
+<button type="submit">Analyze passage</button>
+</form>
+<p class="small">The model uses word and phrase patterns learned from 21 training examples.</p>
+</section>
+<section class="box result" aria-live="polite"><h2>Prediction</h2>
+{% if prediction %}
+<p class="kicker">Predicted category</p><h3>{{ prediction.label|title }}</h3>
+{% if prediction.known_terms == 0 %}<p>No recognized terms were found. This prediction is based on the model intercepts and is especially uncertain.</p>{% endif %}
+{% for score in prediction.scores %}
+<div class="score"><span>{{ score.label|title }}</span><strong>{{ score.value }}%</strong></div>
+<div class="track"><span style="width:{{ score.value }}%"></span></div>
+{% endfor %}
+<p class="small">Model scores are uncalibrated probabilities from a very small training set.</p>
+<h4>Influential terms</h4>
+<p class="small">Terms favoring {{ prediction.label }} over {{ prediction.runner }} for this passage.</p>
+<div class="chips">{% for term in prediction.terms %}<span>{{ term }}</span>{% else %}<span>No positive term contributions</span>{% endfor %}</div>
+{% else %}
+<p class="empty">Enter a passage to see a prediction, category scores and influential terms.</p>
+{% endif %}
+</section></div>
+<aside class="notice"><strong>Study limits</strong> Categories reflect source genres. This model cannot determine whether something is funny or what its author intended.</aside>
+{% endblock %}

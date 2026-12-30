@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Columbia Language and Humor Study</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='lab.css') }}">
+</head>
+<body>
+<header class="mast"><div class="mast-inner"><a class="brand" href="/">Columbia Language <em>and Humor Study</em></a>
+<nav aria-label="Main navigation">
+  <a href="/" {% if page == 'study' %}aria-current="page"{% endif %}>Study overview</a>
+  <a href="/analysis" {% if page == 'analysis' %}aria-current="page"{% endif %}>Text analysis</a>
+  <a href="/corpus" {% if page == 'corpus' %}aria-current="page"{% endif %}>Research corpus</a>
+  <a href="/evaluation" {% if page == 'evaluation' %}aria-current="page"{% endif %}>Study evaluation</a>
+  <a href="/guide" {% if page == 'guide' %}aria-current="page"{% endif %}>Measurement guide</a>
+  <a href="/references" {% if page == 'references' %}aria-current="page"{% endif %}>References</a>
+</nav></div></header>
+<main>{% block content %}{% endblock %}</main>
+<footer>Columbia Language and Humor Study, Design with Gen AI</footer>
+</body></html>
