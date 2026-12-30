@@ -1,13 +1,11 @@
-"""Local web interface for the trained NLP study."""
+"""Flask interface for the Columbia Language and Humor Study."""
 import json
-from statistics import mean
+from pathlib import Path
 
-import joblib
 from flask import Flask, render_template, request, redirect, url_for
-from nlp_model import ROOT, LABELS, analyze, load_rows, train
-from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.metrics.pairwise import cosine_similarity
+from lexical import TfidfSpace, cosine
 
+ROOT = Path(__file__).resolve().parent
 app = Flask(__name__)
 
 def public_source_data():
@@ -20,19 +18,9 @@ def public_source_data():
             row["reference"] = f"Humor Lab caption HL-{caption_number:02}"
     return data
 
-if not (ROOT / "model.joblib").exists() or not (ROOT / "results.json").exists():
-    train()
-model = joblib.load(ROOT / "model.joblib")
-results = json.loads((ROOT / "results.json").read_text(encoding="utf-8"))
-
 @app.route("/analyzer", methods=["GET", "POST"])
 def legacy_analyzer():
-    text = request.form.get("text", "")[:4000] if request.method == "POST" else ""
-    prediction = analyze(model, text) if text.strip() else None
-    return render_template("analyzer.html", page="analyzer", text=text, prediction=prediction)
-
-def study_data():
-    return json.loads((ROOT / "matched_results.json").read_text(encoding="utf-8"))
+    return redirect(url_for("analysis"), code=307 if request.method == "POST" else 302)
 
 @app.route("/analysis", methods=["GET", "POST"])
 def analysis():
@@ -42,18 +30,17 @@ def analysis():
     defaults = [next(r["id"] for r in rows if r["source"] == source)
                 for source in ("Reddit", "Federalist", "Humor Lab")]
     selected = [by_id.get(request.args.get(f"p{i}"), by_id[defaults[i]]) for i in range(3)]
-    corpus_vectors = TfidfVectorizer(ngram_range=(1, 2)).fit_transform([r["text"] for r in rows])
+    space = TfidfSpace([r["text"] for r in rows])
     indices = [rows.index(r) for r in selected]
-    similarities = cosine_similarity(corpus_vectors[indices], corpus_vectors[indices]).tolist()
+    similarities = [[cosine(space.vectors[i], space.vectors[j]) for j in indices] for i in indices]
     text = request.form.get("text", "")[:4000] if request.method == "POST" else ""
     matches = []
     if text.strip():
-        corpus = [r["text"] for r in data["rows"]]
-        vectorizer = TfidfVectorizer(ngram_range=(1, 2))
-        vectors = vectorizer.fit_transform(corpus)
-        scores = cosine_similarity(vectorizer.transform([text]), vectors)[0]
-        matches = [{**data["rows"][i], "score": float(scores[i])}
-                   for i in scores.argsort()[::-1][:5] if scores[i] > 0]
+        vector = space.transform(text)
+        scores = [cosine(vector, v) for v in space.vectors]
+        indices = sorted(range(len(scores)), key=lambda i: scores[i], reverse=True)[:5]
+        matches = [{**data["rows"][i], "score": scores[i]}
+                   for i in indices if scores[i] > 0]
     return render_template("research_analysis.html", page="analysis", text=text, matches=matches,
                            rows=rows, selected=selected, similarities=similarities)
 
@@ -94,20 +81,15 @@ def study():
 
 @app.route("/dataset")
 def dataset():
-    genre = request.args.get("genre", "all")
-    rows = load_rows()
-    caption_labels = {r["text"]: r["reference"] for r in public_source_data()["rows"]
-                      if r["source"] == "Humor Lab"}
-    for row in rows:
-        if row["genre"] == "caption":
-            row["reference"] = caption_labels.get(row["text"], "Humor Lab caption")
-    if genre in LABELS:
-        rows = [r for r in rows if r["genre"] == genre]
-    return render_template("dataset.html", page="dataset", rows=rows, genre=genre, labels=LABELS)
+    return redirect(url_for("corpus"))
 
 @app.route("/results")
 def evaluation():
-    return render_template("results.html", page="results", results=results)
+    return redirect(url_for("research_evaluation"))
+
+@app.route("/favicon.ico")
+def favicon():
+    return app.send_static_file("favicon.svg")
 
 if __name__ == "__main__":
     app.run(host="127.0.0.1", port=5000, debug=False)

@@ -22,6 +22,14 @@ Open [http://127.0.0.1:5000](http://127.0.0.1:5000). Stop the server with Ctrl+C
 
 After setup, double-click `Open Campus Humor Lab.vbs` to launch without a terminal. The launcher requires the local `.venv` environment.
 
+## Deploy on Vercel
+
+Import this repository as a Vercel project. Select **Flask** as the framework preset and use the repository root as the Root Directory. Leave the Build Command and Output Directory at their defaults. Remove any previous custom build or output settings.
+
+The entrypoint is `app.py` with its Flask `app` object. Python 3.12 is specified in `.python-version`. The deployed app reads the committed `source_results.json`; it does not train models, write files at startup or require GPU packages.
+
+See [Vercel's Flask deployment guide](https://vercel.com/docs/frameworks/backend/flask). If a deployment still returns 500, open the deployment's **Runtime Logs** and check the Python traceback.
+
 ## Research materials
 
 - [Project specification](PROJECT_SPEC.md)
@@ -36,7 +44,7 @@ The website uses saved Qwen measurements. The interface does not require a GPU o
 
 ## Reproduce the measurements
 
-To regenerate model scores, use an environment with PyTorch, Transformers, NumPy and scikit-learn, plus locally cached Qwen3-1.7B weights. Run `source_analysis.py` from this folder. It writes `source_results.json`. Restart the website to view updated results.
+To regenerate model scores, install `requirements-analysis.txt` in a separate Python environment and use locally cached Qwen3-1.7B weights. Run `source_analysis.py` from this folder. It writes `source_results.json`. Restart the website to view updated results.
 
 The sentiment probe is a separate saved linear classifier using Qwen layer-13 representations. TweetEval supplies the sentiment benchmark. Its paper does not supply these probe weights.
 
